@@ -1,0 +1,36 @@
+---
+title: "Sentiment Analysis with Text Mining"
+author: "Izza Khan"
+format: html
+---
+
+## Introduction
+
+This project focuses on performing sentiment analysis using techniques from *Text Mining with R: A Tidy Approach* by Julia Silge and David Robinson. I will first reproduce the sentiment analysis example from Chapter 2 to understand how text is processed and how sentiment is calculated.
+
+After reproducing the base example, I will extend the analysis by applying the same methods to a different text dataset and by using an additional sentiment lexicon to compare results.
+
+## Planned Approach
+
+First, I will reproduce the original example from Chapter 2 of the book. This includes tokenizing text into individual words, joining the text with a sentiment lexicon, and summarizing sentiment scores. This step ensures I understand the workflow and that my environment is set up correctly.
+
+Next, I will select a different dataset, such as product reviews, news articles, or speeches. I will clean and preprocess the text data, including removing punctuation, converting text to lowercase, and tokenizing the words.
+
+Then, I will apply the same sentiment analysis process to this new dataset. This will allow me to compare how sentiment differs between the original example and my chosen dataset.
+
+Finally, I will incorporate an additional sentiment lexicon, such as NRC or AFINN. I will compare how the results differ depending on the lexicon used, including differences in sentiment classification and overall trends.
+
+## Data Challenges
+
+There are several potential challenges in this project. Text data can be messy and may include irrelevant characters, inconsistent formatting, or missing values. Sentiment lexicons may not capture context, sarcasm, or cultural differences in language.
+
+Additionally, some words in the dataset may not appear in the lexicons, which could affect the completeness of the analysis. I will address these challenges by carefully cleaning the data and comparing multiple lexicons.
+
+## Expected Outcome
+
+I expect to successfully reproduce the original sentiment analysis example and apply it to a new dataset. I also expect to observe differences in sentiment results when using different lexicons. This will help demonstrate both the usefulness and limitations of sentiment analysis.
+
+## Citation
+
+Silge, J., & Robinson, D. (2017). *Text Mining with R: A Tidy Approach*. O’Reilly Media.  
+https://www.tidytextmining.com/
