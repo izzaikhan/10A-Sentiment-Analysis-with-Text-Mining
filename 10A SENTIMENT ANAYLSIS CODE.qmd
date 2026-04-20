@@ -1,0 +1,74 @@
+---
+title: "Sentiment Analysis"
+author: "Izza Khan"
+format: html
+---
+
+## Introduction
+
+This project analyzes sentiment in text using the tidytext package. First, I reproduce the example from the book, then I extend it using a different dataset and lexicon.
+
+---
+```{r}
+library(tidytext)
+library(dplyr)
+library(ggplot2)
+library(janeaustenr)
+library(textdata)
+```
+
+```{R}
+tidy_books <- austen_books() %>%
+  unnest_tokens(word, text)
+```
+
+```{R}
+bing <- get_sentiments("bing")
+
+sentiment_data <- tidy_books %>%
+  inner_join(bing, by = "word")
+```
+
+```{R}
+sentiment_data %>%
+  count(sentiment)
+```
+
+```{R}
+sentiment_data %>%
+  count(book, sentiment) %>%
+  ggplot(aes(x = book, y = n, fill = sentiment)) +
+  geom_col(position = "dodge") +
+  coord_flip()
+```
+
+```{R}
+emma <- austen_books() %>%
+  filter(book == "Emma") %>%
+  unnest_tokens(word, text)
+```
+
+```{R}
+afinn <- get_sentiments("afinn")
+
+emma_sentiment <- emma %>%
+  inner_join(afinn, by = "word")
+```
+
+```{R}
+emma_sentiment %>%
+  summarize(total = sum(value))
+```
+
+```{R}
+ggplot(emma_sentiment, aes(x = value)) +
+  geom_histogram(binwidth = 1)
+```
+
+Conclusion
+
+Different lexicons produce different sentiment results. Bing gives positive/negative categories, while AFINN gives numeric scores. This shows sentiment analysis depends on the method used.
+
+
+
+
